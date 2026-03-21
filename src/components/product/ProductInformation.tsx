@@ -66,7 +66,7 @@ const ProductInformation = ({
             }
             className="px-4 py-2 bg-gray-100 hover:bg-gray-200 transition"
             disabled={
-              selectedProduct.stock && quantity >= selectedProduct.stock
+              selectedProduct.stock ? quantity >= selectedProduct.stock : true
             }
           >
             +

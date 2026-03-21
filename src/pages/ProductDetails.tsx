@@ -29,7 +29,12 @@ const ProductDetails = () => {
   }, [id, dispatch]);
 
   useEffect(() => {
-    if (selectedProduct?.images?.length > 0) {
+    if (
+      selectedProduct &&
+      selectedProduct.images &&
+      selectedProduct.images.length > 0
+    ) {
+      // eslint-disable-next-line
       setSelectedImage(selectedProduct.images[0]);
     }
   }, [selectedProduct]);

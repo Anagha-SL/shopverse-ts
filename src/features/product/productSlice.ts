@@ -66,18 +66,18 @@ const productsSlice = createSlice({
             })
             .addCase(fetchProducts.rejected, (state, action) => {
                 state.itemsStatus = "failed";
-                state.error = action.error.message;
+                state.error = action.error.message ?? null;
             })
             .addCase(fetchCategories.pending, (state) => {
                 state.categoryStatus = "loading";
             })
             .addCase(fetchCategories.fulfilled, (state, action) => {
-                state.categoryStatus = "fulfilled";
+                state.categoryStatus = "succeeded";
                 state.categories = action.payload;
             })
             .addCase(fetchCategories.rejected, (state, action) => {
                 state.categoryStatus = "failed";
-                state.error = action.error.message;
+                state.error = action.error.message ?? null;
             })
             .addCase(fetchProductById.pending, (state) => {
                 state.productStatus = "loading";
@@ -88,7 +88,7 @@ const productsSlice = createSlice({
             })
             .addCase(fetchProductById.rejected, (state, action) => {
                 state.productStatus = "failed";
-                state.error = action.error.message;
+                state.error = action.error.message ?? null;
             });
     },
 })
